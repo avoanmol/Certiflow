@@ -11,15 +11,25 @@ export function createAuth() {
   return betterAuth({
     database: drizzleAdapter(db, {
       provider: "pg",
-
       schema: schema,
     }),
+
     trustedOrigins: [env.CORS_ORIGIN],
+
     emailAndPassword: {
       enabled: true,
     },
+
+    socialProviders: {
+      google: {
+        clientId: env.GOOGLE_CLIENT_ID,
+        clientSecret: env.GOOGLE_CLIENT_SECRET,
+      },
+    },
+
     secret: env.BETTER_AUTH_SECRET,
     baseURL: env.BETTER_AUTH_URL,
+
     plugins: [nextCookies()],
   });
 }
